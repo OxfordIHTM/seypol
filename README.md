@@ -21,20 +21,7 @@ data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativec
 `seypol` is a [`{targets}`](https://docs.ropensci.org/targets/)-based,
 [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled
 [`R`](https://cran.r-project.org/) workflow for curating Seychelles
-government policies from publicly-available sources\*\*.
-
-`seypol` produces and releases:
-
-- A catalogue of Seychelles government policies that have been curated;
-
-- An [Open Knowledge Format
-  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
-  standard specification knowledge bundle of Seychelles government
-  policies; and,
-
-- A [`DuckDB`](https://duckdb.org/) vector database of Seychelles
-  government policies for use in retrieval-augmented generation (RAG)
-  processes.
+government policies from publicly-available sources.
 
 ## About the project
 
@@ -69,7 +56,7 @@ make them accessible, persistent, and
 machine-readable/machine-actionable to support current and future policy
 research efforts in Seychelles.
 
-## Repository Structure
+## Project repository structure
 
 The project repository is structured as follows:
 
@@ -122,10 +109,9 @@ The project repository is structured as follows:
 - `reports/` contains literate code for R Markdown reports rendered in
   the workflow.
 
-- `sc-policy-knowledge` contains the [Open Knowledge Format
-  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
-  standard representation (also called a `knowledge bundle`) of the
-  curated Seychelles policy documents.
+- `sc-policy-knowledge` contains the OKF standard representation (also
+  called a `knowledge bundle`) of the curated Seychelles policy
+  documents.
 
 - `renv.lock` file is the `renv` lockfile which records enough metadata
   about every package used in this project that it can be re-installed
@@ -189,13 +175,24 @@ download and install `quarto` can be found
 This project uses [`ollama`](https://ollama.com/) to serve open large
 language models locally. Instructions on how to download and install
 `ollama` can be found [here](https://ollama.com/download). This project
-specifically uses `gemma4:31b` open source models available via
-`ollama`. The model requires a minimum 20.0 GB of RAM and has a context
-window of 256,000 tokens.
+specifically uses the following open source models available via
+`ollama`:
 
-Once `ollama` is installed, pull `gemma4:31b` model into your local
-machine. Please note the required random access memory (RAM) size and
-ensure that the machine you are using has enough RAM to fit this model.
+| **Model Name** | **RAM size** | **Context Window** | **Capabilities** |
+|:---|---:|---:|:---|
+| `gemma4:31b` | 20.0GB | 256,000 tokens | vision, audio, thinking, tools |
+| `embeddinggemma-2:740m` | 1.3GB | 256,000 tokens | vision, embedding, audio |
+
+The `gemma4:31b` model is used for *optical character recognition (OCR)*
+to extract text from scanned policy documents and for Markdown
+formatting of extracted text. The `embeddinggemma-2:740m` model is used
+for text embedding.
+
+Once `ollama` is installed, pull `gemma4:31b` and
+`embeddinggemma-2:740m` models into your local machine. Please note the
+required random access memory (RAM) size and ensure that the machine you
+are using has enough RAM to fit both models. The current workflow
+assumes that both models are available in the local machine being used.
 
 For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU,
 80-core GPU, and a 512GB RAM**.
@@ -278,6 +275,19 @@ or from Terminal:
 ``` r
 Rscript -e 'targets::tar_make(sc_policy_text)'
 ```
+
+### Project releases
+
+The `seypol` project produces and releases the following:
+
+- An [Open Knowledge Format
+  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+  standard specification knowledge bundle of Seychelles government
+  policies; and,
+
+- A [`DuckDB`](https://duckdb.org/) vector database of Seychelles
+  government policies for use in retrieval-augmented generation (RAG)
+  processes.
 
 ## Authors
 
