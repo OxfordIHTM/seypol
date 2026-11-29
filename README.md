@@ -18,26 +18,37 @@ data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativec
 [![text-extraction-workflow](https://github.com/OxfordIHTM/seypol/actions/workflows/text-extraction-workflow.yml/badge.svg)](https://github.com/OxfordIHTM/seypol/actions/workflows/text-extraction-workflow.yml)
 <!-- badges: end -->
 
-This is a [`{targets}`](https://docs.ropensci.org/targets/)-based,
+`seypol` is a [`{targets}`](https://docs.ropensci.org/targets/)-based,
 [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled
-[`R`](https://cran.r-project.org/) workflow for the project on
-**Curating Seychelles government policies from publicly-available
-sources**.
+[`R`](https://cran.r-project.org/) workflow for curating Seychelles
+government policies from publicly-available sources\*\*.
 
-## About the Project
+`seypol` produces and releases:
+
+- A catalogue of Seychelles government policies that have been curated;
+
+- An [Open Knowledge Format
+  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+  standard specification knowledge bundle of Seychelles government
+  policies; and,
+
+- A [`DuckDB`](https://duckdb.org/) vector database of Seychelles
+  government policies for use in retrieval-augmented generation (RAG)
+  processes.
+
+## About the project
 
 In 2022, the **Seychelles-Oxford Partnership** on research capacity
-building leveraged the vast research experience and skills of University
-of Oxford research partners for training and upskilling various
-stakeholders from the [Ministry of Health (MOH)
-Seychelles](https://www.health.gov.sc/). It is from this context that
-the ideas and motivation around this project began. Ad hoc, rough, and
-informal plans were drawn as to various projects relevant to the
-partnership’s aims alongside ongoing capacity-building related to
+building leveraged the vast research experience and skills of
+[University of Oxford](https://www.ox.ac.uk/) research partners for
+training and upskilling various stakeholders from the [Ministry of
+Health (MOH) Seychelles](https://www.health.gov.sc/). It is from this
+context that the ideas and motivation around this project began. Ad hoc,
+rough, and informal plans were drawn as to various projects relevant to
+the partnership’s aims alongside ongoing capacity-building related to
 research continued within the partnership. These included placement
-opportunities for students from [University of
-Oxford](https://www.ox.ac.uk/) [MSc in International Health and Tropical
-Medicine
+opportunities for students from [University of Oxford MSc in
+International Health and Tropical Medicine
 (IHTM)](https://www.tropicalmedicine.ox.ac.uk/study-with-us/msc-ihtm) to
 work on specific health topics and questions relevant to the Seychelles
 context.
@@ -50,7 +61,7 @@ National Health Strategic Plan, and reviewing a catalogue of existing
 health policies, the project aimed to identify gaps in health policy and
 guidance.
 
-The `seypol` project is borne from this initial collaborative project.
+The `seypol` project is borne from this initial collaborative research.
 The project aims to create a routine, machine-operated, large language
 model-assisted, and human-supervised process of curation of different
 policies (beyond just health-specific and health-related ones) that will
