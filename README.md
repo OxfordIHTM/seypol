@@ -56,6 +56,16 @@ make them accessible, persistent, and
 machine-readable/machine-actionable to support current and future policy
 research efforts in Seychelles.
 
+The `seypol` project produces and releases the following:
+
+- An [Open Knowledge Format
+  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+  standard specification knowledge bundle of Seychelles government
+  policies; and,
+
+- A [`DuckDB`](https://duckdb.org/) vector database of Seychelles
+  government policies for use in RAG processes.
+
 ## Project repository structure
 
 The project repository is structured as follows:
@@ -186,7 +196,8 @@ specifically uses the following open source models available via
 The `gemma4:31b` model is used for *optical character recognition (OCR)*
 to extract text from scanned policy documents and for Markdown
 formatting of extracted text. The `embeddinggemma-2:740m` model is used
-for text embedding.
+for text embedding in support of retrieval-augmented generation (RAG)
+processes.
 
 Once `ollama` is installed, pull `gemma4:31b` and
 `embeddinggemma-2:740m` models into your local machine. Please note the
@@ -275,19 +286,6 @@ or from Terminal:
 ``` r
 Rscript -e 'targets::tar_make(sc_policy_text)'
 ```
-
-### Project releases
-
-The `seypol` project produces and releases the following:
-
-- An [Open Knowledge Format
-  (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
-  standard specification knowledge bundle of Seychelles government
-  policies; and,
-
-- A [`DuckDB`](https://duckdb.org/) vector database of Seychelles
-  government policies for use in retrieval-augmented generation (RAG)
-  processes.
 
 ## Authors
 
